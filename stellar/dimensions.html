@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+<link rel='icon' href='/i.png'>
+    <style>
+        html{background:rgb(132, 179, 226);}
+        .horizontal{display:flex;flex-direction:row;gap:10px;}
+        .vertical{display:flex;flex-direction:column;gap:10px;}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimensions</title>
+</head>
+<body>
+    <script src="/inject.js"></script>
+    <div class="content">
+    <p id="list" style="width:90vw;text-align:center;font-size:30px;font-family:'Nunito';overflow-wrap:anywhere;"></p>
+    <canvas id="myCanvas" width="300" height="200" style="border: 1px solid black;"></canvas>
+    <p> a graph of all the words in here ig, sorts from highest value to lowest, and left to right</p>
+    <script src="./responses.js"></script>
+    <script>
+        list=document.getElementById("list");
+        let c;
+        let min;
+        (async()=>{
+            const canvas = document.getElementById("myCanvas");
+            const ctx = canvas.getContext("2d");
+            let modification = [];
+            c=await fetch("./corpus.txt");
+            c=await c.text();
+            allWords=(c.toLowerCase().match(/\d+(?:\.\d+)?(?!\p{L})|[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*|(?<!\p{L})-(?!\p{L})|[+*/=^%]/gu)??[])
+            c=[...new Set(allWords)]
+            list.innerHTML=`wait`
+            c=c.map((v,i)=>Object.fromEntries([["word",v],["index",i]]));
+            dimensions = c.map(w=>[Math.random()*15,Math.random()*15])
+            let before = 0;
+            let otherIndex = 0;
+            allWords.forEach((e,index)=>{
+                let [i,j] = [c[c.findIndex((ofC)=>(e == ofC.word))], c[c.findIndex((ofC)=>(allWords[index-1] == ofC.word))]]
+                if(i.index>1 && index>1){
+                    if(!0){
+                        before = dimensions[i.index][0]
+                        dimensions[i.index][0]+=(dimensions[j.index][0]-dimensions[i.index][0]) *0.2
+
+
+                        if(Math.abs(before - dimensions[j.index][0]) < Math.abs(dimensions[i.index][0] - dimensions[j.index][0])){
+                            console.log('error')
+                        }
+                    }
+                }
+            });
+
+            ctx.fillStyle = 'white'
+                ctx.fillRect(0,0,300,200)
+
+                ctx.fillStyle = "#ff0000";
+                modification = dimensions.map(i=>i[0]).map((v,i)=>[Math.floor(v*1000000),c[i].word])
+                min = Math.min(...modification.map(i=>i[0]))
+                modification = modification.map(i=>[i[0]-min,i[1]])
+                modification = modification.map(i=>[i[0]/(Math.max(...modification.map(i=>i[0]))/200), i[1]])
+                modification.sort((a,b)=>b[0]-a[0]).map(i=>i[0]).forEach((v,i)=>{
+                    ctx.fillRect(i/modification.length*300,200-v,2,2)
+                })
+                globalThis['modification'] = modification.sort((a,b)=>b[0]-a[0])
+        })()
+        // make a list of every word in corpus.txt, then map them to 2 dimensions randomly.
+        // if any two words are paired together, move them closer together in the 2D space.
+        // easy, right?
+
+    </script>
+    
+    </div>
+</body>
+</html>
