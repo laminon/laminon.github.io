@@ -18,8 +18,10 @@
     <script src="/inject.js"></script>
     <div class="content">
     <p id="list" style="width:90vw;text-align:center;font-size:30px;font-family:'Nunito';overflow-wrap:anywhere;"></p>
-    <canvas id="myCanvas" width="300" height="200" style="border: 1px solid black;"></canvas>
-    <p> a graph of all the words in here ig, sorts from highest value to lowest, and left to right</p>
+    <div class="horizontal">
+        <canvas id="myCanvas" width="800px" height="500px" style="border: 1px solid black;"></canvas>
+        <p> a graph of all the words in here ig, sorts from highest value to lowest, and left to right</p>
+    </div>
     <script src="./responses.js"></script>
     <script>
         list=document.getElementById("list");
@@ -43,7 +45,7 @@
                 if(i.index>1 && index>1){
                     if(!0){
                         before = dimensions[i.index][0]
-                        dimensions[i.index][0]+=(dimensions[j.index][0]-dimensions[i.index][0]) *0.2
+                        dimensions[i.index][0]+=(dimensions[j.index][0]-dimensions[i.index][0])*0.2
 
 
                         if(Math.abs(before - dimensions[j.index][0]) < Math.abs(dimensions[i.index][0] - dimensions[j.index][0])){
@@ -54,15 +56,15 @@
             });
 
             ctx.fillStyle = 'white'
-                ctx.fillRect(0,0,300,200)
+                ctx.fillRect(0,0,800,500)
 
                 ctx.fillStyle = "#ff0000";
                 modification = dimensions.map(i=>i[0]).map((v,i)=>[Math.floor(v*1000000),c[i].word])
                 min = Math.min(...modification.map(i=>i[0]))
                 modification = modification.map(i=>[i[0]-min,i[1]])
-                modification = modification.map(i=>[i[0]/(Math.max(...modification.map(i=>i[0]))/200), i[1]])
+                modification = modification.map(i=>[i[0]/(Math.max(...modification.map(i=>i[0]))/500), i[1]])
                 modification.sort((a,b)=>b[0]-a[0]).map(i=>i[0]).forEach((v,i)=>{
-                    ctx.fillRect(i/modification.length*300,200-v,2,2)
+                    ctx.fillRect(i/modification.length*800,500-v,6,6)
                 })
                 globalThis['modification'] = modification.sort((a,b)=>b[0]-a[0])
         })()

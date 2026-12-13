@@ -3,22 +3,23 @@ s.textContent=`
     body{min-height:120vh;margin:0;}
     .b{
         user-select: none;
-        background: orange;
-        filter: drop-shadow(2px 2px 4px rgb(40,40,0));
+        text-shadow:2px 2px 2px rgba(0,0,0,0.5);
         text-align: center;
         align-content: center;
         text-decoration: none;
         font-family: "Nunito", sans-serif, system-ui;
-        color:black;
+        color:white;
         font-size: 2vw;
         border-radius: 0.5em;
         transition: transform 0.5s ease;
-        padding: 20px;
+        padding:20px;
+        padding-top:10px;
+        padding-bottom:10px;
     }
     .row{
         display: flex;
         z-index:999;
-        gap:15px;
+        gap:30px;
         margin:5px;
         top:20px;
         position:sticky;
@@ -52,3 +53,4 @@ document.body.insertAdjacentHTML("afterbegin",`
         <a class="b" href="/stellar/index.html">StellarChat</a>
     </div>
 `);
+document.querySelectorAll('.b').forEach((i)=>{i.style.border=i.pathname==window.location.pathname?'5px solid white':'2px solid rgba(0,0,0,0.5)'})

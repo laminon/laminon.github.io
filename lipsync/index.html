@@ -30,7 +30,9 @@
         .vertical{display:flex;flex-direction:column;gap:20px;justify-content:center;align-items:center;}
         .cushion{padding:20px;}
         .btn{border-radius:20px;box-shadow:3px 3px 3px black;background:lightgray;cursor:pointer;flex-shrink:0}
+        #mouths button{flex-shrink:0;}
         #animation a{box-sizing:border-box;}
+        .nunito{font-size:50px;font-family:'Nunito';border:none;background:white;}
     </style>
     <meta charset="UTF-8">
     <meta name="description" content="Just make SOMETHING out of this">
@@ -44,34 +46,39 @@
         <p style='color:white;' class='d'>Lip-Sync Editor</p>
         <div id="animation" class="vertical" style="background:linear-gradient(150deg,lightgray 50%,rgb(127, 186, 226) 50%);transition:all 1s ease-in-out;transform:scale(0)">
             <div class="horizontal">
-                <div class="vertical">
+                <div class="vertical cushion" style="width:90vw;background:linear-gradient(50deg,black 0%,gray 100%);border-radius:20px;">
                     <div class="horizontal">
-                        <button id="yay" onclick="sf();;download()" class="cushion btn" style="width:150px;height:150px;background:url(./download.svg);background-size:contain;border:none;"></button>
-                        <a id="upload" onclick="sf();openFiles()" class="cushion btn" style="width:150px;height:150px;background:url(./upload.svg);background-size:contain;"></a>
-                        <button id="run" class="cushion btn" onclick="sf();run()" style="width:150px;height:150px;background:url(./run.svg);background-size:contain;border:none;"></button>
-                        <button id="audio" onclick="sf();openAudio()" class="cushion btn" style="width:150px;height:150px;background:url(./audio.svg);background-size:contain;border:none;"></button>
-                    </div>
-                    <img id="preview" src="10.svg" class="btn cushion" style="width:500px;height:200px;box-shadow:3px 3px 3px black;border-radius:20px;">
-                </div>
-                <div class="vertical cushion" style="background:linear-gradient(50deg,black 0%,gray 100%);border-radius:20px;padding:20px;height:375px;">
-                    <div class="horizontal">
-                        <select style="font-size:50px;font-family:'Nunito';border-radius:30px;padding:20px;background:#eeeeee;" id="filter" onchange="displayMouths(...this.value.split(' '))">
-                            <option value="happy">Happy</option>
-                            <option value="sad">Sad</option>
-                            <option value="neutral">Neutral</option>
-                        </select>
-                        <select style="font-size:50px;font-family:'Nunito';border-radius:30px;padding:20px;background:#eeeeee;" id="playback" onchange="playback=Number(this.value)">
+                        <button id="yay" onclick="sf();;download()" class="cushion btn" style="width:100px;height:100px;background:url(./download.svg);background-size:contain;border:none;"></button>
+                        <a id="upload" onclick="sf();openFiles()" class="cushion btn" style="width:100px;height:100px;background:url(./upload.svg);background-size:contain;"></a>
+                        <button id="run" class="cushion btn" onclick="sf();run()" style="width:100px;height:100px;background:url(./run.svg);background-size:contain;border:none;"></button>
+                        <button id="audio" onclick="sf();openAudio()" class="cushion btn" style="width:100px;height:100px;background:url(./audio.svg);background-size:contain;border:none;"></button>
+                        <button onclick="sf();displayMouths('happy')" class="nunito btn cushion" style="display:flex;align-items:center;">
+                            <img src="./23.svg" style="width:120px;filter:drop-shadow(2px 2px 2px black)">
+                        </button>
+                        <button onclick="sf();displayMouths('neutral')" class="nunito btn cushion" style="display:flex;align-items:center;">
+                            <img src="./10.svg" style="width:120px;filter:drop-shadow(2px 2px 2px black)">
+                        </button>
+                        <button onclick="sf();displayMouths('sad')" class="nunito btn cushion" style="display:flex;align-items:center;">
+                            <img src="./5.svg" style="width:120px;filter:drop-shadow(2px 2px 2px black)">
+                        </button>
+                        <select class="btn cushion nunito" id="playback" onchange="playback=Number(this.value)">
                             <option value="1">1x</option>
                             <option value="0.75">0.75x</option>
                             <option value="0.5">0.5x</option>
                             <option value="0.25">0.25x</option>
                         </select>
                     </div>
-                    <div id="mouths" class="cushion horizontal" style="display:grid;grid-template-columns:repeat(5,1fr);border-radius:10px;padding:20px;background:gray;">
+                    <div id="mouths" class="cushion horizontal" style="border-radius:10px;padding:20px;background:gray;">
                     </div>
                 </div>
             </div>
-            <div id="buttons" class='horizontal cushion btn' style="width:90vw;gap:10px;overflow-x:auto;background:white">
+            <div class="horizontal">
+                <div id="buttons" class='horizontal cushion btn' style="width:77vw;height:7vw;gap:5px;overflow-x:auto;justify-content:flex-start;background:white">
+                </div>
+                <div class="vertical cushion" style="background:white;border-radius:20px;box-shadow:3px 3px 3px black;">
+                    <p style="font-size:30px;font-family:'Nunito';margin:-10px;">Preview</p>
+                    <img id="preview" src="10.svg" style="width:10vw;height:5vw;filter:drop-shadow(3px 3px 3px black);border-radius:20px;">
+                </div>
             </div>
         </div>
     </div>
@@ -213,7 +220,8 @@
                 dr.style="border:none;background:none;";
                 dr.classList='';
                 dr.firstChild.classList='btn mouth';
-                dr.firstChild.style.width='';
+                dr.firstChild.style.width="6vw";
+                dr.firstChild.style.height="5vw";
                 buttons.appendChild(dr);
             }
             addId=a=>{
