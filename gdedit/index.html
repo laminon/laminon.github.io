@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>GDEdit</title>
+        <link rel="icon" href="./SecretCoin.png">
+        <link rel="stylesheet" href="../list/base.css">
+        <link rel="stylesheet" href="../list/index.css">
+        <style>
+            body{
+                font-size:2em;
+                --padding:var(--padding);
+            }
+            .btn{
+                height:200px;
+            }
+            .grid{
+                grid-template-columns:repeat(5,1fr);
+                grid-template-rows:repeat(2,1fr);
+                gap:10px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Geometry Dash Editor!!!!!! ON THE WEB!!!</h1>
+        <div style="display:grid;" class="grid">
+            <button class="btn"><img src='./block.png' style='width:20%;' alt="01"> </button>
+            <button class="btn"><img src='./block.png' style='width:20%;' alt="01"></button>
+            <button class="btn"><img src='./block.png' style='width:20%;' alt="01"></button>
+            <button class="btn"><img src='./block.png' style='width:20%;' alt="01"></button>
+            <button class="btn"><img src='./block.png' style='width:20%;' alt="01"></button>
+            <button class="btn"><img src='./block.png' style='width:20%;' alt="01"></button>
+            <button class="btn"><img src='./block.png' style='width:20%;' alt="01"></button>
+            <button class="btn"><img src='./block.png' style='width:20%;' alt="01"></button>
+        </div>
+        <script>
+            const inputReadableStream = new Blob(["your text"]).stream()
+            const compressedReadableStream = inputReadableStream.pipeThrough(
+                new CompressionStream("gzip"),
+            );
+            async function DecompressBlob(blob) {
+                const ds = new DecompressionStream("gzip");
+                const decompressedStream = blob.stream().pipeThrough(ds);
+                return await new Response(decompressedStream).text();
+            }
+            (async ()=>{
+
+                const compressblob = await new Response(compressedReadableStream).blob()
+                console.log(await compressblob)
+                console.log(await DecompressBlob(compressblob))
+
+            })();
+
+        </script>
+    </body>
+</html>
