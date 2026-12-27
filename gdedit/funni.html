@@ -1,0 +1,77 @@
+        
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>
+        0: unknown
+        <br>
+        1: object id
+        <br>
+        2: unknown
+        <br>
+        3: x position
+        <br>
+        4: unknown
+        <br>
+        5: y position
+        <br>
+        6: unknown
+        <br>
+        7: colour base
+        <br>
+        8: unknown
+        <br>
+        9: colour detail
+        <br>
+        10: unknown
+        <br>
+        ------------
+        <br>
+        OBJECT KEYS
+        <br>
+        1 - object id
+        2 - x position
+        3 - y position
+        6 - rotation in degrees
+        21 - base colour
+        22 - detail colour
+        31 - text
+        41 - HSV mode
+        43 - HSV (HaSaVaS?aB?)
+        57 - group ids separated by period (non-parent)
+        108 - linked id
+        128 - scale x
+        129 - scale y
+        155 - base colour
+        156 - detail colour
+        274 - group ids separated by period (parent)
+        343 - enter channel
+        446 - material
+    </p>
+    <script>
+        let level=`kS38,1_40_2_125_3_255_11_255_12_255_13_255_4_-1_6_1000_7_1_15_1_18_0_8_1|1_0_2_102_3_255_11_255_12_255_13_255_4_-1_6_1001_7_1_15_1_18_0_8_1|1_0_2_102_3_255_11_255_12_255_13_255_4_-1_6_1009_7_1_15_1_18_0_8_1|1_255_2_255_3_255_11_255_12_255_13_255_4_-1_6_1002_5_1_7_1_15_1_18_0_8_1|1_40_2_125_3_255_11_255_12_255_13_255_4_-1_6_1013_7_1_15_1_18_0_8_1|1_40_2_125_3_255_11_255_12_255_13_255_4_-1_6_1014_7_1_15_1_18_0_8_1|1_185_2_0_3_255_11_255_12_255_13_255_4_-1_6_1005_5_1_7_1_15_1_18_0_8_1|1_0_2_0_3_255_11_255_12_255_13_255_4_-1_6_1006_5_1_7_1_15_1_18_0_8_1|1_255_2_255_3_255_11_255_12_255_13_255_4_-1_6_1004_7_1_15_1_18_0_8_1|1_255_2_250_3_250_11_255_12_255_13_255_4_-1_6_1_5_1_7_0.47_15_1_10_70a0.4a1.44a0a0_18_0_8_1|1_207_2_0_3_0_11_255_12_255_13_255_4_2_6_2_7_1_15_1_18_0_8_1|1_255_2_255_3_255_11_255_12_255_13_255_4_-1_6_1012_7_1_15_1_18_0_8_1|1_255_2_255_3_255_11_255_12_255_13_255_4_-1_6_1010_7_1_15_1_18_0_8_1|,kA13,0,kA15,0,kA16,0,kA14,|eyJhbHBoYWxhbmVvdXMudGlua2VyIjp7IkltcHJvdmVkQ29sb3JQaWNrZXIvcmVjZW50LWNvbG9ycyI6WzEwMDIsMTAxMCwyLDFdLCJQcmV2aWV3T2JqZWN0Q29sb3JzL2NvbG9yLW9iamVjdC1zdHJpbmciOiIxLDIwNywyLDAsMywtOTAifX0=~0.1~,kA6,0,kA7,0,kA25,0,kA17,0,kA18,0,kS39,0,kA2,0,kA3,0,kA8,0,kA4,0,kA9,0,kA10,0,kA22,0,kA23,0,kA24,0,kA27,1,kA40,1,kA57,1,kA58,1,kA48,1,kA41,1,kA42,1,kA63,0,kA29,0,kA31,1,kA32,1,kA36,0,kA43,0,kA44,0,kA45,1,kA46,0,kA47,0,kA33,1,kA34,1,kA35,0,kA37,1,kA38,1,kA39,1,kA19,0,kA26,0,kA20,0,kA21,0,kA49,0,kA50,0,kA51,0,kA52,0,kA53,,kA54,0,,,,,,,kA11,0;1,867,2,45,3,75,155,1,156,2;1,867,2,105,3,75,343,67,446,89,108,1231,57,1.2.3.4,274,+2.+3,155,3,156,4,6,45,21,1002,22,1010;1,914,2,75,3,15,155,5,31,bmlnZ2Vy;`
+        level=level.split(';')
+        let names={"1":'OBJ ID',"2":"X POSITION","3":"Y POSITION","6":"ROTATE DEG","21":"BASE COL","22":"DETAIL COL","31":"TEXT","41":"HSV MODE","43":"HSV","57":"GROUP IDS NOPARENT","108":"LINKED ID","274":"PARENT GROUP IDS","446":"MATERIAL","343":"ENTER CHANNEL"}
+        let namesFlat = Object.entries(names).flat()
+        let object = level[2].split(',')
+        let objectOBJ = {}
+        for(i in object){
+            if(i%2==0){
+                objectOBJ[names[object[i]] || object[i]] = object[Number(i)+1]
+            }
+        }
+        console.log(objectOBJ)
+        objectOBJ['X POSITION'] = '876532113'
+        let objString = ''
+        Object.entries(objectOBJ).forEach((v,i)=>{
+            objString += [namesFlat[namesFlat.indexOf(String(v[0])) - 1] || String(v[0]) ,v[1]].join(`,`) + ( i<objectOBJ.length-1 ? `,` : `;` )
+        })
+        console.log(objString)
+    </script>
+</body>
+</html>

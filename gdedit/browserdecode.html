@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>All Rated Levels List</title>
+        <link rel="icon" href="./SecretCoin.png">
+        <link rel="stylesheet" href="../list/base.css">
+        <link rel="stylesheet" href="../list/index.css">
+        <style>
+            body{
+                font-size:2em;
+                --padding:var(--padding);
+            }
+            #o {
+                font-family: monospace;
+                white-space: pre-wrap;
+                text-transform: none;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Decoding Level Data</h1>
+        <textarea style="width:90vw;border-radius:15px;height:300px;font-size:15px;" oninput="gdlvlToJson(this.value).then(x=>document.getElementById('o').textContent=x)"></textarea>
+        <pre id="o" style="overflow:auto;font-family:monospace;">Nothing yet</pre>
+        <script>
+            const decodeLevelString=str=>new Response(new Blob([Uint8Array.from(atob(str.replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+            const parsePairs=(arr,fn)=>arr.reduce((o,v,i)=>(i%2===0&&v&&(o[v]=fn(arr[i+1],v)),o),{});
+            const metaMap={kCEK:'type',k2:'name',k4:'level',k13:'verified',k21:'editorType',k50:'binaryVersion',k48:'objectCount',k80:'timeSpent',kI1:'cameraX',kI2:'cameraY',kI3:'cameraZoom'};
+            const objMap={1:'id',2:'x',3:'y',4:'flipX',5:'flipY',6:'rotation',20:'editorLayer1',21:'mainColor',22:'detailColor',24:'zLayer',25:'zOrder',32:'scale',57:'groups',155:'colorChannel'};
+            const cast=v=>v!==''&&!isNaN(v)?+v:v;
+            const parsePlistDict=node=>parsePairs([...node.children].map((el,i)=>i%2?el:el.textContent),el=>({i:+el.textContent,r:+el.textContent,t:true,f:false}[el.tagName]??(el.tagName==='d'?parsePlistDict(el):el.textContent)));
+            async function gdlvlToJson(content){
+                const raw=parsePlistDict(new DOMParser().parseFromString(await decodeLevelString(content.trim()),'text/xml').querySelector('plist > dict'));
+                const data=Object.fromEntries(Object.entries(raw).map(([k,v])=>[metaMap[k]||k,v]));
+                if(data.level){
+                    const [head,...objs]=(await decodeLevelString(data.level)).split(';').filter(Boolean);
+                    const header=parsePairs(head.split(','),cast);
+                    if(header.kS38){
+                        header.colors=header.kS38.split('|').filter(Boolean).map(c=>parsePairs(c.split('_'),cast));
+                        delete header.kS38;
+                    }
+                    if(header.kA14){
+                    header.guidelines=header.kA14.split('~').filter(v=>v&&!isNaN(v)).map(Number);
+                    delete header.kA14;
+                    }
+                    data.level={
+                    header,
+                    objects:objs.map(s=>parsePairs(s.split(','),(v,k)=>[objMap[k]||k,cast(v)])).map(o=>Object.fromEntries(Object.values(o)))
+                    };
+                }
+                return JSON.stringify(data,null,2);
+            }
+        </script>
+    </body>
+</html>
