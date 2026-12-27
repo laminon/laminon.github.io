@@ -3,7 +3,6 @@
 <head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
 <link rel='icon' href='/i.png'>
     <style>
          .d{
@@ -96,6 +95,7 @@
         const alphabet=" ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         const mouthList={"happy":[4,7,9,13,19,20,22,23,24,25],"sad":[1,5,6,12,14,15,16,17,18,26],"neutral":[2,3,8,10,11,21]};
         let mouths=Array.from({length:26},(v,i)=>i+1)
+        mouths.forEach(n=>{const img=new Image();img.src=`./${n}.svg`;});
         let blobUrl=null;
         let audio=null;
         download=async()=>{
