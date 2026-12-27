@@ -48,10 +48,10 @@
             <div class="horizontal">
                 <div class="vertical cushion" style="width:90vw;background:linear-gradient(50deg,black 0%,gray 100%);border-radius:20px;">
                     <div class="horizontal">
-                        <button id="yay" onclick="sf();;download()" class="cushion btn" style="width:100px;height:100px;background:url(./download.svg);background-size:contain;border:none;"></button>
-                        <a id="upload" onclick="sf();openFiles()" class="cushion btn" style="width:100px;height:100px;background:url(./upload.svg);background-size:contain;"></a>
-                        <button id="run" class="cushion btn" onclick="sf();run()" style="width:100px;height:100px;background:url(./run.svg);background-size:contain;border:none;"></button>
-                        <button id="audio" onclick="sf();openAudio()" class="cushion btn" style="width:100px;height:100px;background:url(./audio.svg);background-size:contain;border:none;"></button>
+                        <button id="yay" title="Download" onclick="sf();;download()" class="cushion btn" style="width:100px;height:100px;background:url(./download.svg);background-size:contain;border:none;"></button>
+                        <a id="upload" title="Upload" onclick="sf();openFiles()" class="cushion btn" style="width:100px;height:100px;background:url(./upload.svg);background-size:contain;"></a>
+                        <button id="run" title="Run" class="cushion btn" onclick="sf();run()" style="width:100px;height:100px;background:url(./run.svg);background-size:contain;border:none;"></button>
+                        <button id="audio" title="Upload Audio" onclick="sf();openAudio()" class="cushion btn" style="width:100px;height:100px;background:url(./audio.svg);background-size:contain;border:none;"></button>
                         <button onclick="sf();displayMouths('happy')" class="nunito btn cushion" style="display:flex;align-items:center;">
                             <img src="./23.svg" style="width:120px;filter:drop-shadow(2px 2px 2px black)">
                         </button>
@@ -116,10 +116,11 @@
         }
         run=()=>{
             clearInterval(interval)
-            codeNum=0;
+            const w=buttons.children[0]?buttons.children[0].offsetWidth+5:1;
+            codeNum=Math.floor(buttons.scrollLeft/w);
             code=[...buttons.children].map(i=>i.children[0].src.match(/(\d+)\.svg$/)[1]).map(i=>alphabet[i]).join('');
             if(!audio&&blobUrl){audio=new Audio(blobUrl)}
-            if(blobUrl){audio.currentTime=0;audio.playbackRate=playback;audio.play()}else{alert("Select an audio file to start.");return}
+            if(blobUrl){audio.currentTime=codeNum*0.066;audio.playbackRate=playback;audio.play()}else{alert("Select an audio file to start.");return}
             interval=setInterval(()=>{
                     if(codeNum<code.length){
                         preview.src=`./${alphabet.indexOf(code[codeNum])}.svg`;
@@ -141,6 +142,7 @@
                 const audio=await handle.getFile();
                 if(blobUrl)URL.revokeObjectURL(blobUrl);
                 blobUrl=URL.createObjectURL(audio);
+                audio=null;
             }catch(e){console.log(e)}
         }
         openFiles=async()=>{
@@ -190,6 +192,7 @@
                         dr.classList='';
                         dr.firstChild.classList='btn mouth';
                         dr.firstChild.style.width='';
+                        dr.title="Click to Delete, Drag to Move"
                     }
                     dr.classList.add('dragging');
                 }
@@ -222,6 +225,7 @@
                 dr.firstChild.classList='btn mouth';
                 dr.firstChild.style.width="6vw";
                 dr.firstChild.style.height="5vw";
+                dr.title="Click to Delete, Drag to Move"
                 buttons.appendChild(dr);
             }
             addId=a=>{
@@ -229,9 +233,11 @@
                 let dr=document.createElement('button')
                 dr.style="border:none;background:none;";
                 dr.draggable=true;
+                dr.title="Click to Delete, Drag to Move"
                 let extra=document.createElement('img');
                 extra.src=`./${alphabet.indexOf(a)}.svg`;
                 extra.classList='btn mouth';
+                extra.title="Click to Delete, Drag to Move"
                 dr.appendChild(extra);
                 buttons.appendChild(dr);
             }
