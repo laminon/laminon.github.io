@@ -1,0 +1,13 @@
+demoncolors={
+    "Auto":"#e9d6a1",
+    "Easy":"#40a2c5",
+    "Normal":"#27ce33",
+    "Hard":"#d5b354",
+    "Harder":"#996445",
+    "Insane":"#d38ec4",
+    "EasyDemon":"#6f37c9",
+    "MediumDemon":"#cc95e5",
+    "HardDemon":"#cc6969",
+    "InsaneDemon":"#bf473b",
+    "ExtremeDemon":"#ce3232",
+}

@@ -35,7 +35,7 @@ s.textContent=`
         transform:translateX(-50%);
     }
     body{
-        background:linear-gradient(20deg, rgb(132, 179, 226) 50%, rgb(0, 247, 255) 100%);
+        background-color:linear-gradient(20deg, rgb(132, 179, 226) 50%, rgb(0, 247, 255) 100%);
     }
 `;
 st=document.createElement("link")
@@ -48,9 +48,9 @@ document.body.insertAdjacentHTML("afterbegin",`
         <a class="b" href="/index.html">Home</a>
         <a class="b" href="/lipsync/index.html">Lip-Sync</a>
         <a class="b" href="/list/index.html">GD List</a>
-        <a class="b" href="/list/addlevels.html">GD List Submissions</a>
         <a class="b" href="/video/index.html">Videos</a>
         <a class="b" href="/stellar/index.html">StellarChat</a>
+        <a class="b" href="/learn/index.html">Learn Scratch</a>
     </div>
 `);
 document.querySelectorAll('.b').forEach((i)=>{i.style.border=i.pathname==window.location.pathname?'5px solid white':'2px solid rgba(0,0,0,0.5)'})

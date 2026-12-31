@@ -15,7 +15,7 @@
     <body>
         <h1>All Rated Levels List (Since October 16th)</h1>
         <div id="nav" style="margin-bottom:0px;">
-            <div class="horizontal btn search" style="border-radius:10px;padding:calc(var(--padding)/2);align-items:center;background:#82c2de">
+            <div class="horizontal btn search" style="border-radius:10px;padding:calc(var(--padding)/2);align-items:center;background:#4095b9">
                 <img src="https://www.freeiconspng.com/uploads/search-icon-png-18.png" style="height:55px;width:55px;filter:drop-shadow(1px 1px 2px black);">
                 <div style="width:5px;border-radius:3px;height:50px;background:rgb(109, 109, 109)"></div>
                 <input type="search" id="search" style="border:2px solid gray;padding-left:10px;height:50px;font-size:25px;border-radius:10px;font-family:'Pusab';width:270px;" placeholder="Search" oninput='display();updateColours()'>
@@ -71,9 +71,7 @@
                 <div class="vertical">
                     <div class="horizontal" id="colors" style="align-items:center;gap:var(--padding);">
                         <p class="aller" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;">Theme Colors</p>
-                        <input type="color" id="bgColor1" style="appearance:none;height:100px;width:100px;" value="#a16d6d" onchange="changeTheme(0,this.value);audio();">
-                        <input type="color" id="bgColor2" style="height:100px;width:100px;" value="#239923" onchange="changeTheme(1,this.value);audio();">
-                        <input type="color" id="bgColor3" style="height:100px;width:100px;" value="#82c2de" onchange="changeTheme(2,this.value);audio();">
+                        <input type="color" id="bgColor1" style="height:100px;width:100px;" value="#67a4e4" onchange="changeTheme(0,this.value);audio();">
                     </div>
                     <div class="horizontal" id="colors" style="align-items:center;gap:var(--padding);">
                         <p class="aller" style="font-size:30px;margin:0px;text-shadow:3px 3px 2px black;">Padding:</p>
@@ -102,6 +100,7 @@
         </div>
         <script src="../inject.js"></script>
         <script src="./main.js"></script>
+        <script src="./demoncolors.js"></script>
         <script>
             document.querySelector('.center').style.display='none';
             document.body.style.backgroundImage='linear-gradient(#ffffff33,#ffffff33),url("./bg.jpg")';
@@ -112,7 +111,14 @@
             let menuTheme=new Audio('./gdmenutheme.mp3')
             let timeLoaded = Date.now()
             let colors = document.getElementById('colors')
-            let settings={sort:'h',page:1,theme:JSON.parse(localStorage.getItem("theme"))||['#a16d6d','#239923','#82c2de'],padding:JSON.parse(localStorage.getItem("padding"))||15,music:JSON.parse(localStorage.getItem("music"))||null,sfx:JSON.parse(localStorage.getItem("sfx"))||null}
+            let settings={
+                sort:'h',
+                page:1,
+                theme:JSON.parse(localStorage.getItem("theme"))||['#82c2de'],
+                padding:JSON.parse(localStorage.getItem("padding"))||15,
+                music:JSON.parse(localStorage.getItem("music"))||null,
+                sfx:JSON.parse(localStorage.getItem("sfx"))||null
+            }
             let filter=[]
             let fullFilter=[]
             if(settings.sfx){sela.src=settings.sfx}
@@ -121,8 +127,8 @@
             document.body.style.setProperty('--padding',settings.padding+'px')
             let div=document.getElementById('levels');
             (['mtBUTTON','paddingValue','queue','levelTotal2','nav','score','downloader','colors']).forEach(i=>{globalThis[i] = document.getElementById(i)})
-            Array.from(colors.children).forEach((v,i)=>{
-                v.value=settings.theme[i-1];
+            Array.from(colors.children).filter(v=>v.tagName=='INPUT').forEach((v,i)=>{
+                v.value=settings.theme[i];
             })
             updateTimer=time=>{if(time<1)location.reload()}
             updateTimer(299)
@@ -131,8 +137,8 @@
                 updateTimer(untilRefresh)
             },1000)
             const submissions=[
-    "STEEP","STALEMATE","8o","Windy Landscape","Duelo Maestro","Acropolis","MikuMikuMikuMiku","hi","Poltergeist","Future Funk II","Ultimate Demon Mix","UltraSonic",
-    "Dark Travel","BuTiTi II","How to platformer","Invisible Deadlocked","Deadlocked v3","ICE Carbon Diablo X","SlaughterHouse","Dream Travel","Trip","Magma Bound","Throat of the World",
+    "STEEP","STALEMATE","8o","Windy Landscape","Duelo Maestro","Acropolis","MikuMikuMikuMiku","hi","Future Funk II","Ultimate Demon Mix","UltraSonic",
+    "Dark Travel","BuTiTi II","How to platformer","Invisible Deadlocked","Deadlocked v3","ICE Carbon Diablo X","SlaughterHouse","Dream Travel","Trip","Throat of the World",
     "Necropolis","Denouement","Game Time","love baba","pulsar","LightWave","Nine CircleX","Ultraviolet","I wanna be the guy","Kappa Boss Fight","Pyromaniac","ClubStep Nightmares","Beat Ninja",
     "Leyak"]
             for(let j of submissions){ 
@@ -152,7 +158,7 @@
                 levelTotal2.innerHTML=`${Object.entries(comp).filter(i=>i[1]).length}`
                 localStorage.setItem('completed',JSON.stringify(comp))
             }
-            findLevel=n=>combinedLevels.find(i=>standardize(i.level).toLowerCase()==n.toLowerCase()).difficulty
+            findLevel=n=>combinedLevels.find(i=>standardize(i.level).toLowerCase()==n.toLowerCase())?.difficulty
             process=()=>{
                 let points=0
                 for(let i in standardLevels){
@@ -166,13 +172,13 @@
             let comp=JSON.parse(localStorage.getItem('completed'))||Object.fromEntries(standardLevels.map(i=>[i,!1]))
             updateColours=()=>{
                 for(let i of document.querySelectorAll('.level')){
-                    i.style.background=comp[standardize(i.id)]?settings.theme[1]:settings.theme[0]
+                    i.style.background=`linear-gradient(90deg,${demoncolors[findLevel(standardize(i.id))]} 94%, ${comp[standardize(i.id)]?`white`:demoncolors[findLevel(standardize(i.id))]} 96%`
                 }
                 for(let i of document.querySelector("#nav").children){
-                    i.style.background=settings.theme[2]
+                    i.style.background=settings.theme[0]
                     document.getElementById('scoreTotal').style.background="none"
                 }
-                nav.style.backgroundColor='#'+settings.theme[2].match(/\w\w/g).map(x=>Math.floor(parseInt(x,16)/1.2).toString(16).padStart(2,'0')).join('')
+                nav.style.backgroundColor='#'+settings.theme[0].match(/\w\w/g).map(x=>Math.floor(parseInt(x,16)/1.2).toString(16).padStart(2,'0')).join('')
                 localStorage.setItem('theme',JSON.stringify(settings.theme))
             }
             display=()=>{

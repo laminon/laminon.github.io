@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scratch Mastering</title>
+    <meta name="description" content="">
+    <link rel="stylesheet" src="/list/index.css">
+    <style>
+        .vertical{display:flex;flex-direction:column;}
+        .horizontal{display:flex;flex-direction:row;}
+        .content{
+            position:absolute;
+            width:80vw;
+            top:130px !important;
+            left:300px !important;
+            border:10px solid rgba(0, 0, 0, 0.418);
+            border-radius:20px;
+            padding:20px;
+        }
+        .video{
+            width:50%;
+            aspect-ratio:16/9;
+            border-radius:10px;
+            border:5px solid rgba(0, 0, 0, 0.4);
+        }
+        #lessons{
+            border:5px solid rgba(0, 0, 0, 0.4);
+            border-radius:25px;
+            padding:20px;
+            width:fit-content;
+        }
+        .vertical{gap:20px;}
+        .lesson{
+            width:300px;
+            height:80px;
+            background-color:rgba(255,255,255,0.4);
+            border-radius:10px;
+            font-family:'Nunito';
+            font-size:40px;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1 id='title' style="font-family:'Nunito',sans-serif;font-size:3vw;text-align:center">Vector</p>
+        <div class="horizontal">
+            <div class="vertical" id="lessons">
+                <button class="lesson" onclick="page(0)">
+                    Shape Points
+                </button>
+                <button class="lesson" onclick="page(1)">
+                    Art
+                </button>
+                <button class="lesson" onclick="page(2)">
+                    Importing
+                </button>
+            </div>
+            <div class="vertical" style="padding:20px;">
+                <p style="font-size:30px;" id="text">
+                    In the vector editor, you can click on the Reshape tool to edit a sprite's curves or corners. A point can be curved or pointed and it can also be dragged around. Removing one requires a backspace press or double-click.
+                </p>
+                <div class="horizontal" id="videos" style="gap:20px;padding-left:10px;width:100%;justify-content:center;">
+                    <video src="vector1.mp4" class="video" controls loop autoplay="true"></video>
+                    <video src="vector2.mp4" class="video" controls loop autoplay="true"></video>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let lessons=[
+            {
+                "title":"Shape Points",
+                "text":`
+                        In the vector editor, you can click on the Reshape tool to edit a sprite's curves or corners.
+                        A point can be curved or pointed and it can also be dragged around.
+                        Removing one requires a backspace press or double-click.
+                `,
+                "videos":["vector1.mp4","vector2.mp4"],
+            },
+        ]
+        page=(i)=>{
+            document.getElementById("title").innerText = lessons[i].title;
+            document.getElementById("text").innerText = lessons[i].text;
+        }
+    </script>
+    <script src="/learn.js"></script>
+    <script src="../toinject.js"></script>
+</body>
+</html>

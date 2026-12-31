@@ -1,0 +1,47 @@
+const s=document.createElement("style");
+s.textContent=`
+    body{min-height:120vh;margin:0;}
+    .b{
+        user-select: none;
+        text-shadow:2px 2px 2px rgba(0,0,0,0.5);
+        text-align: center;
+        align-content: center;
+        text-decoration: none;
+        font-family: "Nunito", sans-serif, system-ui;
+        color:white;
+        font-size: 2vw;
+        border-radius: 0.5em;
+        transition: transform 0.5s ease;
+        padding:20px;
+        padding-top:10px;
+        padding-bottom:10px;
+    }
+    .row{
+        display: flex;
+        z-index:999;
+        gap:30px;
+        margin:5px;
+        top:20px;
+        position:sticky;
+        align-content:center;
+    }
+    body{
+        background:linear-gradient(20deg, rgb(132, 179, 226) 50%, rgb(0, 247, 255) 100%);
+    }
+`;
+st=document.createElement("link")
+st.rel="stylesheet"
+st.href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&display=swap"
+document.head.appendChild(st)
+document.head.appendChild(s);
+document.body.insertAdjacentHTML("afterbegin",`
+    <div class="row">
+        <a class="b" href="/index.html">Home</a>
+        <a class="b" href="/lipsync/index.html">Lip-Sync</a>
+        <a class="b" href="/list/index.html">GD List</a>
+        <a class="b" href="/video/index.html">Videos</a>
+        <a class="b" href="/stellar/index.html">StellarChat</a>
+        <a class="b" href="/learn/index.html">Learn Scratch</a>
+    </div>
+`);
+document.querySelectorAll('.b').forEach((i)=>{i.style.border=i.pathname==window.location.pathname?'5px solid white':'2px solid rgba(0,0,0,0.5)'})
